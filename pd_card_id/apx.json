@@ -1,0 +1,12 @@
+{
+    "component": "r2artifact",
+    "repoName": "pd_card_id",
+    "uuaa": "kpdr",
+    "slave_label": "apx",
+    "extra_properties": null,
+    "apxrepoBranch": "master",
+    "componentPaaSId": "pd_card_id",
+    "appPaaSId": "kpdr",
+    "proyectPaaSId": "gl.kpdr.app-id-1247084.dsg",
+    "resource_type": "du_online"
+}

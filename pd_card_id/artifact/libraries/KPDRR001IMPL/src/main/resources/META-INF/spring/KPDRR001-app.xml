@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi" xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+	<bean id="kpdrR001" class="com.bbva.kpdr.lib.r001.impl.KPDRR001Impl" parent="kpdrR001Abstract">
+		<property name="kcmcR001" ref="kcmcR001"/>
+		<property name="ksanRE01" ref="ksanRE01"/>
+		<property name="ksmkR002" ref="ksmkR002"/>
+		<property name="kcogR014" ref="kcogR014"/>
+		<property name="kcogR015" ref="kcogR015"/>
+		<property name="kpdrRX01" ref="kpdrRX01"/>
+		<property name="ksanRE02" ref="ksanRE02"/>
+		<property name="ksanR008" ref="ksanR008"/>
+	</bean>
+</beans>

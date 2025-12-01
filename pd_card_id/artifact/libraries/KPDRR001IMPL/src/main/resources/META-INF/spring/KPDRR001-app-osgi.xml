@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi" xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi.xsd">
+	<osgi:reference id="kcmcR001" interface="com.bbva.kcmc.lib.r001.KCMCR001"/>
+	<osgi:reference id="ksanRE01" interface="com.bbva.ksan.lib.re01.KSANRE01"/>
+	<osgi:reference id="ksmkR002" interface="com.bbva.ksmk.lib.r002.KSMKR002"/>
+	<osgi:reference id="kcogR014" interface="com.bbva.kcog.lib.r014.KCOGR014"/>
+	<osgi:reference id="kcogR015" interface="com.bbva.kcog.lib.r015.KCOGR015"/>
+	<osgi:reference id="kpdrRX01" interface="com.bbva.kpdr.lib.rx01.KPDRRX01"/>
+	<osgi:reference id="ksanRE02" interface="com.bbva.ksan.lib.re02.KSANRE02"/>
+	<osgi:reference id="ksanR008" interface="com.bbva.ksan.lib.r008.KSANR008"/>
+</beans>

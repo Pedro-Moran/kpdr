@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<transaction xmlns="http://www.w3schools.com" transactionName="KPDRT001" application="KPDR" version="01" country="ZZ" language="ES">
+	<paramsIn>
+		<parameter order="1" name="cardId" mandatory="1" type="String" size="100"/>
+		<parameter order="2" name="customerId" mandatory="0" type="String" size="16"/>
+		<parameter order="3" name="expand" mandatory="0" type="String" size="250"/>
+	</paramsIn>
+	<paramsOut>
+		<dto order="1" name="card" mandatory="1" package="com.bbva.kpdr.dto.cards.Card" artifactId="KPDRC001">
+			<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+			<parameter order="2" name="number" mandatory="1" type="String" size="100"/>
+			<dto order="3" name="numberType" mandatory="1" package="com.bbva.kpdr.dto.cards.NumberType" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+				<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+			</dto>
+			<dto order="4" name="product" mandatory="1" package="com.bbva.kpdr.dto.cards.Product" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+				<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+				<dto order="3" name="subProduct" mandatory="0" package="com.bbva.kpdr.dto.cards.SubProduct" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+				</dto>
+			</dto>
+			<dto order="5" name="availableBalance" mandatory="1" package="com.bbva.kpdr.dto.cards.AvailableBalance" artifactId="KPDRC001">
+				<list order="1" name="currentBalances" mandatory="1">
+					<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.BalanceAmount" artifactId="KPDRC001">
+						<dto order="1" name="amount" mandatory="1" package="com.bbva.kpdr.dto.cards.Amount" artifactId="KPDRC001">
+							<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+							<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+						</dto>
+						<dto order="2" name="localCurrencyEquivalent" mandatory="0" package="com.bbva.kpdr.dto.cards.LocalCurrencyEquivalent" artifactId="KPDRC001">
+							<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+							<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+						</dto>
+					</dto>
+				</list>
+			</dto>
+			<dto order="6" name="cardType" mandatory="1" package="com.bbva.kpdr.dto.cards.CardType" artifactId="KPDRC001">
+				<dto order="1" name="debitCard" mandatory="0" package="com.bbva.kpdr.dto.cards.DebitCard" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<dto order="3" name="physicalSupport" mandatory="1" package="com.bbva.kpdr.dto.cards.PhysicalSupport" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					</dto>
+					<parameter order="4" name="holderName" mandatory="1" type="String" size="100"/>
+					<dto order="5" name="availableBalance" mandatory="1" package="com.bbva.kpdr.dto.cards.AvailableBalance" artifactId="KPDRC001">
+						<list order="1" name="postedBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PostedBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+						<list order="2" name="pendingBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PendingBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+					</dto>
+				</dto>
+				<dto order="2" name="creditCard" mandatory="0" package="com.bbva.kpdr.dto.cards.CreditCard" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<dto order="3" name="physicalSupport" mandatory="1" package="com.bbva.kpdr.dto.cards.PhysicalSupport" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					</dto>
+					<parameter order="4" name="holderName" mandatory="1" type="String" size="100"/>
+					<list order="5" name="grantedCredits" mandatory="1">
+						<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.GrantedCredit" artifactId="KPDRC001">
+							<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+							<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+						</dto>
+					</list>
+					<dto order="6" name="availableBalance" mandatory="1" package="com.bbva.kpdr.dto.cards.AvailableBalance" artifactId="KPDRC001">
+						<list order="1" name="postedBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PostedBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+						<list order="2" name="pendingBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PendingBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+					</dto>
+					<dto order="7" name="disposedBalance" mandatory="1" package="com.bbva.kpdr.dto.cards.DisposedBalance" artifactId="KPDRC001">
+						<list order="1" name="currentBalances" mandatory="1">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.BalanceAmount" artifactId="KPDRC001">
+								<dto order="1" name="amount" mandatory="1" package="com.bbva.kpdr.dto.cards.Amount" artifactId="KPDRC001">
+									<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+									<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+								</dto>
+								<dto order="2" name="localCurrencyEquivalent" mandatory="0" package="com.bbva.kpdr.dto.cards.LocalCurrencyEquivalent" artifactId="KPDRC001">
+									<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+									<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+								</dto>
+							</dto>
+						</list>
+						<list order="2" name="postedBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PostedBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+						<list order="3" name="pendingBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PendingBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+					</dto>
+					<parameter order="8" name="operationNumber" mandatory="0" type="String" size="100"/>
+					<dto order="9" name="paymentType" mandatory="0" package="com.bbva.kpdr.dto.cards.PaymentType" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+					</dto>
+				</dto>
+				<dto order="3" name="prepaidCard" mandatory="0" package="com.bbva.kpdr.dto.cards.PrepaidCard" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<dto order="3" name="physicalSupport" mandatory="1" package="com.bbva.kpdr.dto.cards.PhysicalSupport" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					</dto>
+					<parameter order="4" name="holderName" mandatory="1" type="String" size="100"/>
+				</dto>
+				<dto order="4" name="virtualCard" mandatory="0" package="com.bbva.kpdr.dto.cards.VirtualCard" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<dto order="3" name="availableBalance" mandatory="1" package="com.bbva.kpdr.dto.cards.AvailableBalance" artifactId="KPDRC001">
+						<list order="1" name="postedBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PostedBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+						<list order="2" name="pendingBalances" mandatory="0">
+							<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.PendingBalance" artifactId="KPDRC001">
+								<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+						</list>
+					</dto>
+				</dto>
+			</dto>
+			<parameter order="7" name="alias" mandatory="0" type="String" size="100"/>
+			<dto order="8" name="brandAssociation" mandatory="0" package="com.bbva.kpdr.dto.cards.BrandAssociation" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+				<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+			</dto>
+			<parameter order="9" name="expirationDate" mandatory="1" type="Date (YYYY-MM-DD)" size="0"/>
+			<list order="10" name="currencies" mandatory="1">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.Currency" artifactId="KPDRC001">
+					<parameter order="1" name="currency" mandatory="1" type="String" size="3"/>
+					<parameter order="2" name="isMajor" mandatory="1" type="Boolean" size="0"/>
+				</dto>
+			</list>
+			<dto order="11" name="status" mandatory="1" package="com.bbva.kpdr.dto.cards.Status" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+				<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+				<dto order="3" name="reason" mandatory="0" package="com.bbva.kpdr.dto.cards.Reason" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+				</dto>
+				<parameter order="4" name="lastUpdateDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+			</dto>
+			<dto order="12" name="bank" mandatory="0" package="com.bbva.kpdr.dto.cards.Bank" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="4"/>
+				<parameter order="2" name="name" mandatory="1" type="String" size="100"/>
+				<dto order="3" name="branch" mandatory="0" package="com.bbva.kpdr.dto.cards.Branch" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="4"/>
+					<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+				</dto>
+			</dto>
+			<parameter order="13" name="cutOffDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+			<parameter order="14" name="cutOffDay" mandatory="0" type="Long" size="2"/>
+			<parameter order="15" name="openingDate" mandatory="0" type="Timestamp" size="0"/>
+			<parameter order="16" name="activationDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+			<parameter order="17" name="issueDate" mandatory="1" type="Timestamp" size="0"/>
+			<dto order="18" name="image" mandatory="0" package="com.bbva.kpdr.dto.cards.Image" artifactId="KPDRC001">
+				<parameter order="1" name="id" mandatory="1" type="String" size="20"/>
+				<parameter order="2" name="name" mandatory="0" type="String" size="254"/>
+				<dto order="3" name="link" mandatory="1" package="com.bbva.kpdr.dto.cards.Link" artifactId="KPDRC001">
+					<parameter order="1" name="rel" mandatory="1" type="String" size="20"/>
+					<parameter order="2" name="href" mandatory="1" type="String" size="2000"/>
+				</dto>
+			</dto>
+			<dto order="19" name="rates" mandatory="0" package="com.bbva.kpdr.dto.cards.Rate" artifactId="KPDRC001">
+				<list order="1" name="itemizeRates" mandatory="0">
+					<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeRate" artifactId="KPDRC001">
+						<parameter order="1" name="rateType" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="1" type="String" size="254"/>
+						<parameter order="3" name="calculationDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+						<dto order="4" name="itemizeRatesUnit" mandatory="1" package="com.bbva.kpdr.dto.cards.ItemizeRateUnit" artifactId="KPDRC001">
+							<dto order="1" name="itemizeRateAmount" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeRateAmount" artifactId="KPDRC001">
+								<parameter order="1" name="unitRateType" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="3" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+							<dto order="2" name="itemizeRatePercentage" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeRatePercentage" artifactId="KPDRC001">
+								<parameter order="1" name="unitRateType" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="percentage" mandatory="1" type="Double" size="20"/>
+							</dto>
+						</dto>
+					</dto>
+				</list>
+			</dto>
+			<parameter order="20" name="isBusiness" mandatory="0" type="Boolean" size="0"/>
+			<dto order="21" name="nextFinancialStatement" mandatory="0" package="com.bbva.kpdr.dto.cards.NextFinancialStatement" artifactId="KPDRC001">
+				<parameter order="1" name="endDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+				<parameter order="2" name="nextPaymentDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+			</dto>
+			<parameter order="22" name="activationMethod" mandatory="0" type="String" size="100"/>
+			<dto order="23" name="fees" mandatory="0" package="com.bbva.kpdr.dto.cards.Fee" artifactId="KPDRC001">
+				<list order="1" name="itemizeFees" mandatory="0">
+					<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeFee" artifactId="KPDRC001">
+						<dto order="1" name="feeType" mandatory="1" package="com.bbva.kpdr.dto.cards.FeeType" artifactId="KPDRC001">
+							<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+							<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+						</dto>
+						<dto order="2" name="itemizeFeesUnit" mandatory="1" package="com.bbva.kpdr.dto.cards.ItemizeFeeUnit" artifactId="KPDRC001">
+							<dto order="1" name="itemizeFeeUnitAmount" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeFeeUnitAmount" artifactId="KPDRC001">
+								<parameter order="1" name="unitFeeType" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="amount" mandatory="1" type="Double" size="20"/>
+								<parameter order="3" name="currency" mandatory="1" type="String" size="3"/>
+							</dto>
+							<dto order="2" name="itemizeFeeUnitPercentage" mandatory="0" package="com.bbva.kpdr.dto.cards.ItemizeFeeUnitAmount" artifactId="KPDRC001">
+								<parameter order="1" name="unitFeeType" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="percentage" mandatory="1" type="Double" size="20"/>
+							</dto>
+						</dto>
+					</dto>
+				</list>
+			</dto>
+			<list order="24" name="indicators" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.indicators.Indicator" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="50"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="250"/>
+					<parameter order="3" name="isActive" mandatory="1" type="Boolean" size="0"/>
+				</dto>
+			</list>
+			<list order="25" name="activations" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.activations.Activation" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<parameter order="3" name="isActive" mandatory="1" type="Boolean" size="0"/>
+					<parameter order="4" name="isActivationEnabledForUser" mandatory="0" type="Boolean" size="0"/>
+					<parameter order="5" name="startDate" mandatory="0" type="Timestamp" size="0"/>
+					<parameter order="6" name="endDate" mandatory="0" type="Timestamp" size="0"/>
+				</dto>
+			</list>
+			<list order="26" name="relatedContracts" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.relatedcontracts.RelatedContract" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<dto order="2" name="relationType" mandatory="0" package="com.bbva.kpdr.dto.cards.relatedcontracts.RelationType" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					</dto>
+					<dto order="3" name="contractDetails" mandatory="1" package="com.bbva.kpdr.dto.cards.relatedcontracts.ContractDetails" artifactId="KPDRC001">
+						<dto order="1" name="internalContract" mandatory="0" package="com.bbva.kpdr.dto.cards.relatedcontracts.InternalContract" artifactId="KPDRC001">
+							<parameter order="1" name="contractType" mandatory="1" type="String" size="100"/>
+							<parameter order="2" name="contractId" mandatory="1" type="String" size="100"/>
+							<parameter order="3" name="number" mandatory="1" type="String" size="100"/>
+							<dto order="4" name="numberType" mandatory="1" package="com.bbva.kpdr.dto.cards.NumberType" artifactId="KPDRC001">
+								<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+							</dto>
+							<dto order="5" name="product" mandatory="0" package="com.bbva.kpdr.dto.cards.relatedcontracts.Product" artifactId="KPDRC001">
+								<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+								<parameter order="2" name="name" mandatory="0" type="String" size="100"/>
+								<dto order="3" name="productType" mandatory="0" package="com.bbva.kpdr.dto.cards.relatedcontracts.ProductType" artifactId="KPDRC001">
+									<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+									<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+								</dto>
+							</dto>
+						</dto>
+					</dto>
+				</dto>
+			</list>
+			<list order="27" name="paymentMethods" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.PaymentMethod" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+					<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					<dto order="3" name="frequency" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.Frequency" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="100"/>
+						<dto order="3" name="daysOfWeek" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.DaysOfWeek" artifactId="KPDRC001">
+							<parameter order="1" name="day" mandatory="1" type="String" size="10"/>
+							<parameter order="2" name="cutOffDay" mandatory="0" type="String" size="10"/>
+						</dto>
+						<dto order="4" name="daysOfMonth" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.DaysOfMonth" artifactId="KPDRC001">
+							<parameter order="1" name="day" mandatory="1" type="Long" size="2"/>
+							<parameter order="2" name="cutOffDay" mandatory="0" type="Long" size="2"/>
+						</dto>
+						<dto order="5" name="monthOfYear" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.MonthOfYear" artifactId="KPDRC001">
+							<parameter order="1" name="month" mandatory="1" type="Long" size="2"/>
+							<parameter order="2" name="cutOffMonth" mandatory="0" type="Long" size="2"/>
+						</dto>
+					</dto>
+					<list order="4" name="monetaryPayments" mandatory="0">
+						<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.paymentmethods.MonetaryPayment" artifactId="KPDRC001">
+							<parameter order="1" name="amount" mandatory="1" type="Double" size="20"/>
+							<parameter order="2" name="currency" mandatory="1" type="String" size="3"/>
+						</dto>
+					</list>
+					<parameter order="5" name="percentage" mandatory="0" type="Double" size="20"/>
+					<parameter order="6" name="nextPaymentDate" mandatory="0" type="Date (YYYY-MM-DD)" size="0"/>
+					<parameter order="7" name="isActive" mandatory="0" type="Boolean" size="0"/>
+				</dto>
+			</list>
+			<list order="28" name="formats" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.AbstractNumberType" artifactId="KPDRC001">
+					<parameter order="1" name="number" mandatory="1" type="String" size="100"/>
+					<dto order="2" name="numberType" mandatory="1" package="com.bbva.kpdr.dto.cards.NumberType" artifactId="KPDRC001">
+						<parameter order="1" name="id" mandatory="1" type="String" size="100"/>
+						<parameter order="2" name="description" mandatory="0" type="String" size="254"/>
+					</dto>
+				</dto>
+			</list>
+			<list order="29" name="images" mandatory="0">
+				<dto order="1" name="Type" mandatory="0" package="com.bbva.kpdr.dto.cards.Image" artifactId="KPDRC001">
+					<parameter order="1" name="id" mandatory="1" type="String" size="20"/>
+					<parameter order="2" name="name" mandatory="0" type="String" size="254"/>
+					<parameter order="3" name="url" mandatory="1" type="String" size="254"/>
+				</dto>
+			</list>
+			<parameter order="30" name="cardAgreement" mandatory="0" type="String" size="100"/>
+		</dto>
+	</paramsOut>
+	<description>Retrieves the data of a client's card</description>
+</transaction>
